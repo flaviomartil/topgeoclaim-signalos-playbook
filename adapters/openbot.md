@@ -89,9 +89,9 @@ Replace `${SIGNALOS_LLM_KEY}` style secrets from your own secret store. Never co
 Apply the shared failover pattern in `adapters/cross-provider-failover.md` to every
 operational seat above. Reference chains:
 
-- Claude-primary seats: Gemini -> Codex -> Claude Haiku
-- Codex-primary seats: Claude -> Gemini
-- Gemini-primary seats: Claude -> Codex
+- Claude-primary seats: `` ` `` -> `` ` `` -> `` ` ``
+- Codex-primary seats: `` ` `` -> `` ` ``
+- Gemini-primary seats: `` ` `` -> `` ` ``
 
 ## Zero-auth public readback
 

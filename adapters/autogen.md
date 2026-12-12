@@ -116,9 +116,9 @@ Apply the shared failover pattern in `adapters/cross-provider-failover.md`. Auto
 `config_list` is ordered: on `429 rate limit` or provider error, AutoGen retries the
 next entry in the list. Reference chains:
 
-- Claude-primary seats: Gemini -> Codex -> Claude Haiku
-- Codex-primary seats: Claude -> Gemini
-- Gemini-primary seats: Claude -> Codex
+- Claude-primary seats: `` ` `` -> `` ` `` -> `` ` ``
+- Codex-primary seats: `` ` `` -> `` ` ``
+- Gemini-primary seats: `` ` `` -> `` ` ``
 
 Use a 30-minute polling cadence with `limitPolicy: skip` for any periodic intake
 routine, and mark completed cards `CLOSED` / `SUPERSEDED` (never delete).
