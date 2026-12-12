@@ -7,7 +7,7 @@ Verifies any public URL without cookies or login state:
   1. Unauthenticated HTTP status, redirects, canonical link, and SHA-256 text fingerprint
   2. robots.txt AI crawler access (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended)
   3. llms.txt presence and readability
-  4. sitemap.xml presence and URL count
+  4. sitemap.xml presence and URL count (via robots.txt Sitemap:, /sitemap.xml, or /sitemap_index.xml)
   5. JSON-LD structured data (Organization, sameAs, FAQPage, Article, etc.)
 
 Usage:
@@ -143,13 +143,28 @@ def parse_robots(robots_text: str) -> dict[str, str]:
     result: dict[str, str] = {}
     for bot in AI_BOTS:
         bot_rules = rules.get(bot.lower()) or rules.get("*", [])
-        blocked = any(kind == "disallow" and path == "/" for kind, path in bot_rules)
-        explicit_allow = any(kind == "allow" and path == "/" for kind, path in bot_rules)
+        blocked = any(kind == "disallow" and path in ("/", "/*") for kind, path in bot_rules)
+        explicit_allow = any(kind == "allow" and path in ("/", "/*") for kind, path in bot_rules)
         if blocked and not explicit_allow:
             result[bot] = "BLOCKED"
         else:
             result[bot] = "ALLOWED"
     return result
+
+
+def extract_robots_sitemaps(robots_text: str) -> list[str]:
+    """Extract declared Sitemap: URLs from robots.txt."""
+    found: list[str] = []
+    for raw_line in robots_text.splitlines():
+        line = raw_line.split("#", 1)[0].strip()
+        if not line or ":" not in line:
+            continue
+        key, val = line.split(":", 1)
+        if key.strip().lower() == "sitemap":
+            sitemap_url = val.strip()
+            if sitemap_url.startswith(("http://", "https://")) and sitemap_url not in found:
+                found.append(sitemap_url)
+    return found
 
 
 def collect_jsonld_signals(blocks: list[Any]) -> tuple[list[str], list[str]]:
@@ -192,9 +207,32 @@ def audit_site(raw_url: str, timeout: int = 12) -> dict[str, Any]:
     origin = f"{parsed.scheme}://{parsed.netloc}"
 
     page = fetch_url(url, timeout=timeout)
+    effective_url = page["final_url"] if page["ok"] and page.get("final_url") else url
+    eff_parsed = urllib.parse.urlparse(effective_url)
+    origin = f"{eff_parsed.scheme}://{eff_parsed.netloc}" if eff_parsed.scheme and eff_parsed.netloc else f"{parsed.scheme}://{parsed.netloc}"
+
     robots = fetch_url(f"{origin}/robots.txt", timeout=timeout)
     llms = fetch_url(f"{origin}/llms.txt", timeout=timeout)
-    sitemap = fetch_url(f"{origin}/sitemap.xml", timeout=timeout)
+
+    sitemap_candidates: list[str] = []
+    if robots["ok"]:
+        sitemap_candidates.extend(extract_robots_sitemaps(robots["body"]))
+    for fallback in (f"{origin}/sitemap.xml", f"{origin}/sitemap_index.xml"):
+        if fallback not in sitemap_candidates:
+            sitemap_candidates.append(fallback)
+
+    sitemap: dict[str, Any] = {"ok": False, "status": None, "final_url": f"{origin}/sitemap.xml", "body": ""}
+    sitemap_urls = 0
+    for cand in sitemap_candidates:
+        resp = fetch_url(cand, timeout=timeout)
+        if resp["ok"]:
+            count = len(re.findall(r"<loc>", resp["body"], flags=re.IGNORECASE))
+            if count > 0:
+                sitemap = resp
+                sitemap_urls = count
+                break
+        if sitemap["status"] is None:
+            sitemap = resp
 
     inspector = PageInspector()
     if page["ok"]:
@@ -207,7 +245,6 @@ def audit_site(raw_url: str, timeout: int = 12) -> dict[str, Any]:
     bot_status = parse_robots(robots["body"]) if robots["ok"] else {b: "ALLOWED (no robots.txt)" for b in AI_BOTS}
     blocked_bots = [b for b, st in bot_status.items() if st == "BLOCKED"]
 
-    sitemap_urls = len(re.findall(r"<loc>", sitemap["body"], flags=re.IGNORECASE)) if sitemap["ok"] else 0
     llms_ok = llms["ok"] and llms["status"] == 200 and len(llms["body"].strip()) > 30 and "<html" not in llms["body"][:200].lower()
 
     score = 0
@@ -223,13 +260,16 @@ def audit_site(raw_url: str, timeout: int = 12) -> dict[str, Any]:
     add_check("Canonical Tag", bool(inspector.canonical), 10, inspector.canonical or "Missing <link rel='canonical'>")
     add_check("AI Crawlers Allowed (robots.txt)", len(blocked_bots) == 0, 20, "All major AI bots allowed" if not blocked_bots else f"Blocked: {', '.join(blocked_bots)}")
     add_check("llms.txt Present", llms_ok, 15, f"Found ({len(llms['body'].strip())} chars)" if llms_ok else f"Missing or non-text (HTTP {llms['status']})")
-    add_check("sitemap.xml Present", sitemap["ok"] and sitemap_urls > 0, 15, f"Found ({sitemap_urls} <loc> entries)" if sitemap_urls else f"Missing or empty (HTTP {sitemap['status']})")
+    sitemap_path = urllib.parse.urlparse(sitemap["final_url"]).path or "/sitemap.xml"
+    add_check("sitemap.xml Present", sitemap["ok"] and sitemap_urls > 0, 15, f"Found {sitemap_path} ({sitemap_urls} <loc> entries)" if sitemap_urls else f"Missing or empty (HTTP {sitemap['status']})")
     add_check("JSON-LD Structured Data", len(jsonld_types) > 0, 10, ", ".join(jsonld_types) if jsonld_types else "No JSON-LD blocks detected")
     add_check("Entity sameAs Links", len(same_as_links) > 0, 10, f"{len(same_as_links)} authority link(s)" if same_as_links else "No sameAs links in JSON-LD")
 
     return {
         "target": url,
         "final_url": page["final_url"],
+        "origin": origin,
+        "sitemap_url": sitemap["final_url"] if sitemap_urls else None,
         "score": score,
         "max_score": 100,
         "title": inspector.title.strip(),
