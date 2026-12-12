@@ -8,12 +8,53 @@
 
 # SignalOS Playbook
 
-> **A QA-gated multi-agent operating system architecture that turns brand expertise into verified authority signals cited by Google and AI search engines.**
+> **A QA-gated multi-agent operating system architecture and zero-auth readback toolkit that turns brand expertise into verified authority signals cited by Google and AI search engines.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Architecture: Multi-Agent](https://img.shields.io/badge/Architecture-11--Agent%20Pipeline-brightgreen.svg)](ARCHITECTURE.md)
-[![Focus: GEO & AI Search](https://img.shields.io/badge/Focus-GEO%20%2F%20AEO%20%2F%20Search-orange.svg)](#why-signalos)
+[![Self-Host: Free](https://img.shields.io/badge/Self--Host-Free%20%28MIT%29-success.svg)](#self-host-free-vs-managed-by-topgeoclaim)
+[![Architecture: 11-Agent](https://img.shields.io/badge/Architecture-11--Agent%20Pipeline-brightgreen.svg)](ARCHITECTURE.md)
+[![Managed Service: TopGEOClaim](https://img.shields.io/badge/Managed%20by-TopGEOClaim-4051A9.svg)](https://topgeoclaim.com/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blueviolet.svg)](CONTRIBUTING.md)
+
+**Self-host free ($0, MIT) with your own models and stack — or let the creators at [TopGEOClaim](https://topgeoclaim.com/) run it as a fully managed service for your business.**
+
+---
+
+## Try It in 5 Seconds (Zero-Dependency CLI)
+
+Audit any public website's AI search readiness and zero-auth readback signals with pure Python 3 (zero `pip install` required):
+
+```bash
+git clone https://github.com/topgeoclaim/signalos-playbook.git
+cd signalos-playbook
+python tools/signalos_check.py https://topgeoclaim.com
+```
+
+Add `--json` for CI / CQA automation pipelines. Real output on `topgeoclaim.com`:
+
+```text
+====================================================================
+ SignalOS Zero-Auth Readback & AI Readiness Audit
+====================================================================
+ Target     : https://topgeoclaim.com
+ Title      : Managed SEO & GEO · TopGEOClaim
+ Score      : 100 / 100
+ SHA-256    : 609f82dcfb3407fb (1080 words)
+--------------------------------------------------------------------
+ [PASS] Zero-Auth HTTP 200                 (+20/20)  HTTP 200 -> https://topgeoclaim.com
+ [PASS] Canonical Tag                      (+10/10)  https://topgeoclaim.com/
+ [PASS] AI Crawlers Allowed (robots.txt)   (+20/20)  All major AI bots allowed
+ [PASS] llms.txt Present                   (+15/15)  Found (21801 chars)
+ [PASS] sitemap.xml Present                (+15/15)  Found (106 <loc> entries)
+ [PASS] JSON-LD Structured Data            (+10/10)  Organization, Service
+ [PASS] Entity sameAs Links                (+10/10)  2 authority link(s)
+--------------------------------------------------------------------
+ Entity sameAs links:
+   - https://github.com/topgeoclaim
+   - https://www.linkedin.com/company/topgeoclaim/
+====================================================================
+ Status: Strong technical AI search readiness.
+```
 
 ---
 
@@ -60,14 +101,35 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, failure mo
 
 ---
 
+## Self-Host Free vs Managed by TopGEOClaim
+
+SignalOS is open-core under the MIT License. You can deploy the entire methodology yourself for free, or hire our team to operate the full production pipeline for your business.
+
+| Capability | Self-Host Free (MIT · $0) | Managed by [TopGEOClaim](https://topgeoclaim.com/) (from S$1,500/mo) |
+|---|---|---|
+| **Best For** | Developers, technical founders & in-house SEO/AI teams | Busy B2B firms (law, clinics, advisory, SMEs) who want verified execution |
+| **Architecture, SOP & CQA Rubric** | Included (`templates/`) | Operated end-to-end by our 11-agent production fleet |
+| **Zero-Auth Readback CLI** | Included (`tools/signalos_check.py`) | Automated across every published page, carousel & video |
+| **AI Models, Failover & Uptime** | Bring your own API keys & runtime | Managed cross-provider failover & 24/7 fleet health audits |
+| **Buyer-Question Research & Visuals** | DIY | Monthly sourced answers, LinkedIn PDF carousels, Shorts & Client AI Wiki |
+| **AI Search Visibility Retests** | DIY | Scheduled multi-LLM retests & monthly read-only executive report |
+| **Your Monthly Time Commitment** | ~20-40 hrs setup & maintenance | ~15-30 mins to verify business facts and review monthly report |
+
+> Want our team to run SignalOS for your brand without managing agents, prompts, or QA gates?  
+> Explore managed plans at **[topgeoclaim.com](https://topgeoclaim.com/)** or email `support@topgeoclaim.com` (operated by ACN International Pte. Ltd., Singapore).
+
+---
+
 ## What Is Included in This Open-Source Repo
 
 ```text
 signalos-playbook/
-├── README.md                        # Overview, architecture & principles
+├── README.md                        # Overview, CLI quickstart, self-host vs managed
 ├── ARCHITECTURE.md                  # Deep dive: 11-agent roles, failover & anti-drift rules
 ├── CONTRIBUTING.md                  # How to contribute rubrics, scripts & vertical playbooks
 ├── LICENSE                          # MIT License
+├── tools/
+│   └── signalos_check.py            # Zero-dependency public readback & AI readiness CLI
 ├── assets/
 │   ├── signalos-mark.svg            # Square geometric signal mark
 │   ├── signalos-wordmark-light.svg  # Light-mode README wordmark
@@ -77,21 +139,20 @@ signalos-playbook/
     └── CQA-CHECKLIST.md             # Independent acceptance & zero-auth readback rubric
 ```
 
-> **Open-Core Note:** This repository open-sources the complete **architecture, governance SOP, and QA verification standards** of SignalOS. Proprietary client datasets, vertical buyer-question pools, and live brand ledgers are intentionally kept private.
-
 ---
 
-## Quick Start (Adapt SignalOS for Your Team)
+## Quick Start (Self-Host SignalOS for Your Team)
 
-1. **Fork this repo** and copy `templates/SOP-TEMPLATE.md` into your workspace.
-2. **Define your Active Brands** and hard red lines (prohibited claims, pricing rules, personal account blocks).
-3. **Wire at least 4 distinct roles** in your agent runtime (OpenBot, LangGraph, CrewAI, or custom):
+1. **Run the baseline check** on your domain: `python tools/signalos_check.py https://yourdomain.com`.
+2. **Fork this repo** and copy `templates/SOP-TEMPLATE.md` into your workspace.
+3. **Define your Active Brands** and hard red lines (prohibited claims, pricing rules, personal account blocks).
+4. **Wire at least 4 distinct roles** in your agent runtime (OpenBot, LangGraph, CrewAI, or custom):
    - **Dispatcher (COS)** — owns task cards and completion criteria.
    - **Producer (Content / CTO)** — drafts assets or technical PRs; cannot publish.
-   - **Independent QA (CQA)** — verifies facts, hashes, and performs zero-auth public readback.
+   - **Independent QA (CQA)** — verifies facts, hashes, and runs `signalos_check.py` for zero-auth readback.
    - **Publisher** — publishes only CQA-signed artifacts.
-4. **Configure cross-provider backup models** on every seat so a single API rate limit never cascades into failed jobs.
-5. **Run a 14-day baseline** across 6 AI search engines (ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews) before changing your SOP.
+5. **Configure cross-provider backup models** on every seat so a single API rate limit never cascades into failed jobs.
+6. **Run a 14-day baseline** across 6 AI search engines (ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews) before changing your SOP.
 
 ---
 
@@ -99,7 +160,7 @@ signalos-playbook/
 
 We are actively looking for contributors in the GEO, SEO, and Multi-Agent Systems community:
 
-- [ ] **Automated Zero-Auth Readback CLI** (Python / Node script to verify HTTP 200, canonical tag, JSON-LD `sameAs`, and text hash)
+- [x] **Automated Zero-Auth Readback CLI** (`tools/signalos_check.py` — v1 live! PRs welcome for multi-URL batch mode & CSV/HTML export)
 - [ ] **20-Question AI Visibility Retest Harness** (structured JSON/CSV rubric for weekly multi-LLM citation tracking)
 - [ ] **Vertical Compliance Packs** (CQA guardrails for Legal, Medical/Clinics, Accounting/Tax, and B2B SaaS)
 - [ ] **Framework Adapters** (reference configs for OpenBot, CrewAI, LangGraph, and AutoGen)
