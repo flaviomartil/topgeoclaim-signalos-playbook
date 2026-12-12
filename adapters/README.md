@@ -18,7 +18,7 @@ failover pattern so single-vendor rate limits do not stall the pipeline.
 
 | Pattern | File | What it covers |
 |---|---|---|
-| Cross-provider automatic backup model failover | `adapters/cross-provider-failover.md` | Backup model chains, 30-minute polling cadence, `limitPolicy: skip`, ledger hygiene |
+| Cross-provider automatic backup model failover | N/A | Backup model chains, 30-minute polling cadence, `limitPolicy: skip`, ledger hygiene |
 
 ## How to use
 

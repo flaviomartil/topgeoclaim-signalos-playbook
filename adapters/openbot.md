@@ -39,8 +39,8 @@ seats:
   - id: cos-dispatcher
     skill: cos-dispatcher
     model:
-      primary: claude-3-opus
-      backups: [gemini-1.5-pro, codex, claude-haiku-3]
+      primary: `` ` ``
+      backups: [`` ` ``, `` ` ``, `` ` ``]
     polling: 30m
     limitPolicy: skip
     outputs: [handoff_card]
@@ -48,8 +48,8 @@ seats:
   - id: content-producer
     skill: content-producer
     model:
-      primary: codex
-      backups: [claude-3-sonnet, gemini-1.5-flash]
+      primary: `` ` ``
+      backups: [`` ` ``, `` ` ``]
     polling: 30m
     limitPolicy: skip
     inputs: [handoff_card]
@@ -58,8 +58,8 @@ seats:
   - id: cqa-gate
     skill: cqa-gate
     model:
-      primary: claude-3-sonnet
-      backups: [gemini-1.5-pro, codex]
+      primary: `` ` ``
+      backups: [`` ` ``, `` ` ``]
     polling: 30m
     limitPolicy: skip
     inputs: [draft_artifact]
@@ -68,8 +68,8 @@ seats:
   - id: publisher
     skill: publisher
     model:
-      primary: gemini-1.5-pro
-      backups: [claude-3-haiku, codex]
+      primary: `` ` ``
+      backups: [`` ` ``, `` ` ``]
     polling: 30m
     limitPolicy: skip
     inputs: [cqa_verdict]

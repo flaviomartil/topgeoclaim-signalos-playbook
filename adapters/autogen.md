@@ -37,20 +37,20 @@ import autogen
 # Cross-provider backup chains per seat (config_list = ordered model fallback)
 MODEL_CHAINS = {
     "claude_primary": [
-        {"model": "claude-3-opus", "api_key": "${ANTHROPIC_API_KEY}"},
-        {"model": "gemini-1.5-pro", "api_key": "${GOOGLE_API_KEY}"},
-        {"model": "codex", "api_key": "${OPENAI_API_KEY}"},
-        {"model": "claude-haiku-3", "api_key": "${ANTHROPIC_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${GOOGLE_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${OPENAI_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
     ],
     "codex_primary": [
-        {"model": "codex", "api_key": "${OPENAI_API_KEY}"},
-        {"model": "claude-3-sonnet", "api_key": "${ANTHROPIC_API_KEY}"},
-        {"model": "gemini-1.5-flash", "api_key": "${GOOGLE_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${OPENAI_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${GOOGLE_API_KEY}"},
     ],
     "gemini_primary": [
-        {"model": "gemini-1.5-pro", "api_key": "${GOOGLE_API_KEY}"},
-        {"model": "claude-3-sonnet", "api_key": "${ANTHROPIC_API_KEY}"},
-        {"model": "codex", "api_key": "${OPENAI_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${GOOGLE_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
+        {"model": `` ` ``, "api_key": "${OPENAI_API_KEY}"},
     ],
 }
 

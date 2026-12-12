@@ -99,12 +99,11 @@ Replace secrets with values from your own secret store. Never commit API keys.
 
 ## Cross-provider failover
 
-Apply the shared failover pattern in `adapters/cross-provider-failover.md`. Wrap each
-LLM-calling node with the seat's backup chain:
+Wrap each LLM-calling node with the seat's backup chain using generic placeholders:
 
-- Claude-primary nodes: Gemini -> Codex -> Claude Haiku
-- Codex-primary nodes: Claude -> Gemini
-- Gemini-primary nodes: Claude -> Codex
+- Primary nodes: `` ` `` -> `` ` `` -> `` ` ``
+- Codex-primary nodes: `` ` `` -> `` ` ``
+- Gemini-primary nodes: `` ` `` -> `` ` ``
 
 Use a 30-minute polling cadence with `limitPolicy: skip` for any periodic intake
 routine, and mark completed cards `CLOSED` / `SUPERSEDED` (never delete).

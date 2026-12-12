@@ -111,12 +111,11 @@ Replace `${SIGNALOS_PRIMARY_MODEL}` from your own secret store. Never commit API
 
 ## Cross-provider failover
 
-Apply the shared failover pattern in `adapters/cross-provider-failover.md`. Each
-agent's model declares a backup chain:
+Each agent's model declares a backup chain with generic placeholders:
 
-- Claude-primary agents: Gemini -> Codex -> Claude Haiku
-- Codex-primary agents: Claude -> Gemini
-- Gemini-primary agents: Claude -> Codex
+- Primary agents: `` ` `` -> `` ` `` -> `` ` ``
+- Codex-primary agents: `` ` `` -> `` ` ``
+- Gemini-primary agents: `` ` `` -> `` ` ``
 
 Use a 30-minute polling cadence with `limitPolicy: skip` for any periodic intake
 routine, and mark completed cards `CLOSED` / `SUPERSEDED` (never delete).
