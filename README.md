@@ -104,10 +104,10 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, role bound
 
 SignalOS is open-core under the MIT License. You can deploy the entire methodology yourself for free, or hire our team for monthly managed SEO & GEO delivery.
 
-| Capability | Self-Host Free (MIT · $0) | Managed by [TopGEOClaim](https://topgeoclaim.com/) (from S$1,500/mo) |
+| Capability | Self-Host Free (MIT · $0) | Managed by [TopGEOClaim](https://topgeoclaim.com/) |
 |---|---|---|
 | **Best For** | Developers, technical founders & in-house SEO/AI teams | B2B businesses that want source-backed monthly answers without running the workflow in-house |
-| **Pricing & Scope** | Free (bring your own models & runtime) | From S$1,500/month for 2 platforms (min. 3 months, excl. GST) |
+| **Pricing & Scope** | Free (bring your own models & runtime) | From S$1,500 a month for two platforms. Minimum three months. Excludes GST. |
 | **Architecture, SOP & CQA Rubric** | Included (`templates/`) | Operated by our team using the SignalOS workflow |
 | **Zero-Auth Readback CLI** | Included (`tools/signalos_check.py`) | Public URL delivery verification included in monthly delivery records |
 | **Monthly Deliverables** | DIY | 3 source-backed answers (350–600 words each), 3 visual packs (up to 4 slides each), and 1 batch revision |
