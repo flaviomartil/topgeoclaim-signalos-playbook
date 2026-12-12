@@ -35,50 +35,51 @@ flowchart LR
 import autogen
 
 # Cross-provider backup chains per seat (config_list = ordered model fallback)
+# Replace <YOUR_MODEL> and ${YOUR_API_KEY} with your own values.
 MODEL_CHAINS = {
-    "claude_primary": [
-        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
-        {"model": `` ` ``, "api_key": "${GOOGLE_API_KEY}"},
-        {"model": `` ` ``, "api_key": "${OPENAI_API_KEY}"},
-        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
+    "model_primary": [
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
     ],
-    "codex_primary": [
-        {"model": `` ` ``, "api_key": "${OPENAI_API_KEY}"},
-        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
-        {"model": `` ` ``, "api_key": "${GOOGLE_API_KEY}"},
+    "model_secondary": [
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
     ],
-    "gemini_primary": [
-        {"model": `` ` ``, "api_key": "${GOOGLE_API_KEY}"},
-        {"model": `` ` ``, "api_key": "${ANTHROPIC_API_KEY}"},
-        {"model": `` ` ``, "api_key": "${OPENAI_API_KEY}"},
+    "model_tertiary": [
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
+        {"model": "<YOUR_MODEL>", "api_key": "${YOUR_API_KEY}"},
     ],
 }
 
 cos_dispatcher = autogen.ConversableAgent(
     name="cos_dispatcher",
     system_message="Single intake and dispatch point. Open one handoff card with 1 owner, 1 done test, 1 deadline. Never write content or publish.",
-    llm_config={"config_list": MODEL_CHAINS["claude_primary"], "timeout": 120},
+    llm_config={"config_list": MODEL_CHAINS["model_primary"], "timeout": 120},
     human_input_mode="NEVER",
 )
 
 content_producer = autogen.ConversableAgent(
     name="content_producer",
     system_message="Draft the artifact scoped by the handoff card. You cannot self-approve or publish.",
-    llm_config={"config_list": MODEL_CHAINS["codex_primary"], "timeout": 120},
+    llm_config={"config_list": MODEL_CHAINS["model_secondary"], "timeout": 120},
     human_input_mode="NEVER",
 )
 
 cqa_gate = autogen.ConversableAgent(
     name="cqa_gate",
     system_message="Independent reviewer. Verify SHA-256 hash lock, facts, and brand isolation. Issue PASS or REJECT with line-level diff. Never edit drafts or publish.",
-    llm_config={"config_list": MODEL_CHAINS["claude_primary"], "timeout": 120},
+    llm_config={"config_list": MODEL_CHAINS["model_primary"], "timeout": 120},
     human_input_mode="NEVER",
 )
 
 publisher = autogen.ConversableAgent(
     name="publisher",
     system_message="Publish only CQA-approved artifacts to brand-isolated channels and return the public URL. Never publish without a matching CQA PASS hash.",
-    llm_config={"config_list": MODEL_CHAINS["gemini_primary"], "timeout": 120},
+    llm_config={"config_list": MODEL_CHAINS["model_tertiary"], "timeout": 120},
     human_input_mode="NEVER",
 )
 
@@ -95,13 +96,13 @@ groupchat = autogen.GroupChat(
     messages=[],
     max_rounds=12,
 )
-manager = autogen.GroupChatManager(groupchat=groupchat, llm_config={"config_list": MODEL_CHAINS["claude_primary"]})
+manager = autogen.GroupChatManager(groupchat=groupchat, llm_config={"config_list": MODEL_CHAINS["model_primary"]})
 
 # CQA gates publishing: on REJECT, return to cos_dispatcher; on PASS, continue to publisher.
 # See cqa_gate_registered_handoff below.
 ```
 
-Replace `${ANTHROPIC_API_KEY}`, `${GOOGLE_API_KEY}`, `${OPENAI_API_KEY}` from your own secret store. Never commit API keys.
+Replace `${YOUR_API_KEY}` from your own secret store. Never commit API keys.
 
 ## CQA approval loop (pattern)
 
@@ -112,13 +113,13 @@ artifact.
 
 ## Cross-provider failover
 
-Apply the shared failover pattern in `adapters/cross-provider-failover.md`. AutoGen
-`config_list` is ordered: on `429 rate limit` or provider error, AutoGen retries the
-next entry in the list. Reference chains:
+AutoGen `config_list` is ordered: on `429 rate limit` or provider error, AutoGen
+retries the next entry in the list. Replace `<YOUR_MODEL>` with your own model
+identifier from your own secret store. Reference chains:
 
-- Claude-primary seats: `` ` `` -> `` ` `` -> `` ` ``
-- Codex-primary seats: `` ` `` -> `` ` ``
-- Gemini-primary seats: `` ` `` -> `` ` ``
+- Primary seats: `<YOUR_MODEL>` -> `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Secondary seats: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Tertiary seats: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
 
 Use a 30-minute polling cadence with `limitPolicy: skip` for any periodic intake
 routine, and mark completed cards `CLOSED` / `SUPERSEDED` (never delete).

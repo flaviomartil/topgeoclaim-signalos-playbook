@@ -111,11 +111,12 @@ Replace `${SIGNALOS_PRIMARY_MODEL}` from your own secret store. Never commit API
 
 ## Cross-provider failover
 
-Each agent's model declares a backup chain with generic placeholders:
+Each agent's model declares a backup chain with generic placeholders. Replace
+`<YOUR_MODEL>` with your own model identifier:
 
-- Primary agents: `` ` `` -> `` ` `` -> `` ` ``
-- Codex-primary agents: `` ` `` -> `` ` ``
-- Gemini-primary agents: `` ` `` -> `` ` ``
+- Primary agents: `<YOUR_MODEL>` -> `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Secondary agents: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Tertiary agents: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
 
 Use a 30-minute polling cadence with `limitPolicy: skip` for any periodic intake
 routine, and mark completed cards `CLOSED` / `SUPERSEDED` (never delete).

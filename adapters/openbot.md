@@ -39,8 +39,8 @@ seats:
   - id: cos-dispatcher
     skill: cos-dispatcher
     model:
-      primary: `` ` ``
-      backups: [`` ` ``, `` ` ``, `` ` ``]
+      primary: "<YOUR_MODEL>"
+      backups: ["<YOUR_MODEL>", "<YOUR_MODEL>", "<YOUR_MODEL>"]
     polling: 30m
     limitPolicy: skip
     outputs: [handoff_card]
@@ -48,8 +48,8 @@ seats:
   - id: content-producer
     skill: content-producer
     model:
-      primary: `` ` ``
-      backups: [`` ` ``, `` ` ``]
+      primary: "<YOUR_MODEL>"
+      backups: ["<YOUR_MODEL>", "<YOUR_MODEL>"]
     polling: 30m
     limitPolicy: skip
     inputs: [handoff_card]
@@ -58,8 +58,8 @@ seats:
   - id: cqa-gate
     skill: cqa-gate
     model:
-      primary: `` ` ``
-      backups: [`` ` ``, `` ` ``]
+      primary: "<YOUR_MODEL>"
+      backups: ["<YOUR_MODEL>", "<YOUR_MODEL>"]
     polling: 30m
     limitPolicy: skip
     inputs: [draft_artifact]
@@ -68,8 +68,8 @@ seats:
   - id: publisher
     skill: publisher
     model:
-      primary: `` ` ``
-      backups: [`` ` ``, `` ` ``]
+      primary: "<YOUR_MODEL>"
+      backups: ["<YOUR_MODEL>", "<YOUR_MODEL>"]
     polling: 30m
     limitPolicy: skip
     inputs: [cqa_verdict]
@@ -86,12 +86,12 @@ Replace `${SIGNALOS_LLM_KEY}` style secrets from your own secret store. Never co
 
 ## Cross-provider failover
 
-Apply the shared failover pattern in `adapters/cross-provider-failover.md` to every
-operational seat above. Reference chains:
+Apply a backup-model chain to every operational seat above, replacing
+`<YOUR_MODEL>` with your own model identifier. Reference chains:
 
-- Claude-primary seats: `` ` `` -> `` ` `` -> `` ` ``
-- Codex-primary seats: `` ` `` -> `` ` ``
-- Gemini-primary seats: `` ` `` -> `` ` ``
+- Primary seats: `<YOUR_MODEL>` -> `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Secondary seats: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Tertiary seats: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
 
 ## Zero-auth public readback
 

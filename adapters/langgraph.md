@@ -99,11 +99,12 @@ Replace secrets with values from your own secret store. Never commit API keys.
 
 ## Cross-provider failover
 
-Wrap each LLM-calling node with the seat's backup chain using generic placeholders:
+Wrap each LLM-calling node with the seat's backup chain using generic placeholders.
+Replace `<YOUR_MODEL>` with your own model identifier:
 
-- Primary nodes: `` ` `` -> `` ` `` -> `` ` ``
-- Codex-primary nodes: `` ` `` -> `` ` ``
-- Gemini-primary nodes: `` ` `` -> `` ` ``
+- Primary nodes: `<YOUR_MODEL>` -> `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Secondary nodes: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
+- Tertiary nodes: `<YOUR_MODEL>` -> `<YOUR_MODEL>`
 
 Use a 30-minute polling cadence with `limitPolicy: skip` for any periodic intake
 routine, and mark completed cards `CLOSED` / `SUPERSEDED` (never delete).
