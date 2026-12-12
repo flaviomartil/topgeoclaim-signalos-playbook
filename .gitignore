@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets & Local Env
+.env
+.env.*
+*.key
+*.pem
+
+# Private Operational Ledgers & Media
+logs/
+handoffs/
+raw/
+*.mp4
+*.mov
+*.pdf
