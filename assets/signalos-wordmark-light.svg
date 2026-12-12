@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 140" width="700" height="140">
+  <rect width="700" height="140" fill="none"/>
+  <rect x="16" y="22" width="96" height="96" rx="22" fill="#0F172A"/>
+  <path d="M 83 54 A 26 26 0 1 0 90 73 L 66 73" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="73" r="6.5" fill="#6B85FF"/>
+  <path d="M 76 43 A 22 22 0 0 1 94 61" fill="none" stroke="#6B85FF" stroke-width="5.5" stroke-linecap="round"/>
+  <text x="136" y="88"
+        font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif"
+        font-size="68" letter-spacing="-2">
+    <tspan font-weight="800" fill="#11131A">Signal</tspan><tspan font-weight="800" fill="#4051A9">OS</tspan>
+  </text>
+  <text x="138" y="116"
+        font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif"
+        font-size="14.5" font-weight="600" letter-spacing="1.4" fill="#64748B">QA-GATED MULTI-AGENT GEO ENGINE · BY TOPGEOCLAIM</text>
+</svg>
