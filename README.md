@@ -45,7 +45,7 @@ Add `--json` for CI / CQA automation pipelines. Real output on `topgeoclaim.com`
  [PASS] Canonical Tag                      (+10/10)  https://topgeoclaim.com/
  [PASS] AI Crawlers Allowed (robots.txt)   (+20/20)  All major AI bots allowed
  [PASS] llms.txt Present                   (+15/15)  Found (21801 chars)
- [PASS] sitemap.xml Present                (+15/15)  Found (106 <loc> entries)
+ [PASS] sitemap.xml Present                (+15/15)  Found /sitemap.xml (106 <loc> entries)
  [PASS] JSON-LD Structured Data            (+10/10)  Organization, Service
  [PASS] Entity sameAs Links                (+10/10)  2 authority link(s)
 --------------------------------------------------------------------
@@ -116,7 +116,7 @@ SignalOS is open-core under the MIT License. You can deploy the entire methodolo
 | **Your Monthly Time Commitment** | ~20-40 hrs setup & maintenance | ~15-30 mins to verify business facts and review monthly report |
 
 > Want our team to run SignalOS for your brand without managing agents, prompts, or QA gates?  
-> Explore managed plans at **[topgeoclaim.com](https://topgeoclaim.com/)** or email `support@topgeoclaim.com` (operated by ACN International Pte. Ltd., Singapore).
+> **[See a Live Diagnosis Sample](https://app.topgeoclaim.com/diagnosis-sample#result)** · **[View Managed Plans](https://topgeoclaim.com/pricing/#monthly-pricing)** · **[Request a Managed Setup](https://topgeoclaim.com/contact/)** · or email `support@topgeoclaim.com` (operated by ACN International Pte. Ltd., Singapore).
 
 ---
 
