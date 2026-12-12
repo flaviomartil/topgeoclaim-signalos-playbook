@@ -1,3 +1,11 @@
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/signalos-wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/signalos-wordmark-light.svg">
+    <img alt="SignalOS — QA-Gated Multi-Agent GEO Engine by TopGEOClaim" src="assets/signalos-wordmark-light.svg" width="460">
+  </picture>
+</p>
+
 # SignalOS Playbook
 
 > **A QA-gated multi-agent operating system architecture that turns brand expertise into verified authority signals cited by Google and AI search engines.**
@@ -56,13 +64,17 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, failure mo
 
 ```text
 signalos-playbook/
-├── README.md                  # Overview, architecture & principles
-├── ARCHITECTURE.md            # Deep dive: 11-agent roles, failover & anti-drift rules
-├── CONTRIBUTING.md            # How to contribute rubrics, scripts & vertical playbooks
-├── LICENSE                    # MIT License
+├── README.md                        # Overview, architecture & principles
+├── ARCHITECTURE.md                  # Deep dive: 11-agent roles, failover & anti-drift rules
+├── CONTRIBUTING.md                  # How to contribute rubrics, scripts & vertical playbooks
+├── LICENSE                          # MIT License
+├── assets/
+│   ├── signalos-mark.svg            # Square geometric signal mark
+│   ├── signalos-wordmark-light.svg  # Light-mode README wordmark
+│   └── signalos-wordmark-dark.svg   # Dark-mode README wordmark
 └── templates/
-    ├── SOP-TEMPLATE.md        # Fork-ready Multi-Agent GEO SOP (v2.0 structure)
-    └── CQA-CHECKLIST.md       # Independent acceptance & zero-auth readback rubric
+    ├── SOP-TEMPLATE.md              # Fork-ready Multi-Agent GEO SOP (v2.0 structure)
+    └── CQA-CHECKLIST.md             # Independent acceptance & zero-auth readback rubric
 ```
 
 > **Open-Core Note:** This repository open-sources the complete **architecture, governance SOP, and QA verification standards** of SignalOS. Proprietary client datasets, vertical buyer-question pools, and live brand ledgers are intentionally kept private.
